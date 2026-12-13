@@ -184,3 +184,40 @@ footer.site small{display:block;border-top:1px solid #34372f;margin-top:36px;pad
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* stencil lettering, matched to the dog tag logo */
+@font-face{font-family:'Stardos Stencil';src:url(fonts/stardos-stencil-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+h1,h2,.score,.facts strong,footer.site .phone{font-family:'Stardos Stencil',var(--head);font-weight:700}
+h1{text-transform:uppercase;font-size:clamp(2.25rem,5.4vw,3.6rem);line-height:1.08}
+h2{line-height:1.15}
+.hero h1,.banner h1{text-shadow:0 3px 14px rgba(0,0,0,.55)}
+
+/* circled stars from the logo under section headings */
+.section h2::after{content:"";display:block;width:92px;height:24px;margin-top:12px;background:var(--green);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 24'%3E%3Cpath d='M0 11h26v2H0zM66 11h26v2H66z'/%3E%3Cpath d='M46 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18z' fill-rule='evenodd'/%3E%3Cpath d='M46 4.5l1.8 5.2h5.5l-4.4 3.3 1.6 5.3-4.5-3.2-4.5 3.2 1.6-5.3-4.4-3.3h5.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 24'%3E%3Cpath d='M0 11h26v2H0zM66 11h26v2H66z'/%3E%3Cpath d='M46 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18z' fill-rule='evenodd'/%3E%3Cpath d='M46 4.5l1.8 5.2h5.5l-4.4 3.3 1.6 5.3-4.5-3.2-4.5 3.2 1.6-5.3-4.4-3.3h5.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* camo showing through the big rating number */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .score{background:url(camo.webp) 0 0/240px;-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+
+/* one entrance on page load: headline sprays on, photos drop in */
+.hero h1,.banner h1{animation:spray .9s cubic-bezier(.3,.6,.3,1) both}
+.mosaic img{animation:drop .6s ease-out both}
+.mosaic img:nth-child(2){animation-delay:.18s}
+.mosaic img:nth-child(3){animation-delay:.34s}
+@keyframes spray{from{clip-path:inset(-20% 100% -20% -5%);filter:blur(5px)}to{clip-path:inset(-20% -5% -20% -5%);filter:blur(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* response to hover and tap */
+.card{border-top:4px solid var(--od);transition:transform .2s,border-color .2s,box-shadow .2s}
+.shot img{transition:transform .2s,box-shadow .2s}
+@media (hover:hover){
+  .card:hover{border-top-color:var(--green);transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.12)}
+  .shot:hover img{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.22)}
+}
+.btn:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.banner h1,.mosaic img{animation:none}
+}
